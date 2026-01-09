@@ -3,9 +3,19 @@ import { DataGrid } from "@mui/x-data-grid";
 
 export default function SalesTable({ data = [] }) {
   const columns = [
-    { field: "rank", headerName: "Rank", width: 80 },
+    {
+      field: "rank",
+      headerName: "Rank",
+      width: 80,
+      headerAlign: "center",
+      align: "center",
+    },
 
-    { field: "branch", headerName: "Branch", flex: 1.5 },
+    {
+      field: "branch",
+      headerName: "Branch",
+      flex: 1.6,
+    },
 
     {
       field: "lmtdValue",
@@ -14,6 +24,7 @@ export default function SalesTable({ data = [] }) {
       align: "right",
       headerAlign: "right",
     },
+
     {
       field: "mtdValue",
       headerName: "MTD Value (₹)",
@@ -47,6 +58,7 @@ export default function SalesTable({ data = [] }) {
       align: "right",
       headerAlign: "right",
     },
+
     {
       field: "mtdVol",
       headerName: "MTD Vol",
@@ -73,7 +85,13 @@ export default function SalesTable({ data = [] }) {
       ),
     },
 
-    { field: "zone", headerName: "Zone", width: 100 },
+    {
+      field: "zone",
+      headerName: "Zone",
+      width: 100,
+      align: "center",
+      headerAlign: "center",
+    },
   ];
 
   const rows = data.map((r, index) => ({
@@ -90,21 +108,49 @@ export default function SalesTable({ data = [] }) {
   }));
 
   return (
-    <>
-      <Typography variant="h6" mb={2}>
+    <Paper
+      elevation={3}
+      sx={{
+        mb: 4,
+        p: 2,
+        borderRadius: 2,
+      }}
+    >
+      {/* SECTION HEADING */}
+      <Typography
+        variant="h6"
+        sx={{
+          fontWeight: 600,
+          mb: 2,
+        }}
+      >
         Branch-wise Sales Data
       </Typography>
 
-      <Paper sx={{ height: 700, mb: 4 }}>
-        <DataGrid
-          rows={rows}
-          columns={columns}
-          pageSize={10}
-          rowsPerPageOptions={[10, 20, 50]}
-          disableRowSelectionOnClick
-          disableColumnMenu
-        />
-      </Paper>
-    </>
+      {/* DATA GRID */}
+      <DataGrid
+        rows={rows}
+        columns={columns}
+        pageSizeOptions={[10, 20, 50, 100]}
+        initialState={{
+          pagination: {
+            paginationModel: { pageSize: 10, page: 0 },
+          },
+        }}
+        disableRowSelectionOnClick
+        disableColumnMenu
+        sx={{
+          height: 650,
+          border: "none",
+          "& .MuiDataGrid-columnHeaders": {
+            backgroundColor: "#f5f7fb",
+            fontWeight: "bold",
+          },
+          "& .MuiDataGrid-row:hover": {
+            backgroundColor: "#f0f4ff",
+          },
+        }}
+      />
+    </Paper>
   );
 }

@@ -9,7 +9,7 @@ import {
 } from "recharts";
 import { Paper, Typography } from "@mui/material";
 
-
+// ₹ formatter for Y-axis
 const formatCurrency = (value) => {
   if (value >= 10000000) return `${(value / 10000000).toFixed(1)} Cr`;
   if (value >= 100000) return `${(value / 100000).toFixed(1)} L`;
